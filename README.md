@@ -230,7 +230,7 @@ Falls back to `/rm0/joint_states` (binary open/closed) if CoppeliaSim is unreach
 
 Press **Q** or **Esc** to quit.
 
-
+[Video](https://github.com/Sid-WC121/gripper_aperture_estimator/blob/main/live_predictor.mov)
 
 ---
 
