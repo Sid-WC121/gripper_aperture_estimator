@@ -1,7 +1,7 @@
 # Gripper Aperture Estimator
 
 Estimate the RoboMaster EP gripper opening distance from a **single RGB frame**, without using the encoder.
-A regression CNN (`SimpleRegressionCNN`) is trained on frames captured in CoppeliaSim simulation.
+A regression CNN is trained on frames captured in CoppeliaSim simulation.
 
 ---
 
@@ -16,7 +16,7 @@ src/gripper_aperture_estimator/
 │   └── live_predictor.py    # ROS 2 node — live CNN inference with GT overlay window
 ├── scripts/
 │   └── bg_replace.py        # Offline script — replaces image backgrounds for augmentation
-├── aperture_cnn_sim.ipynb   # CNN training notebook (SimpleRegressionCNN, PyTorch)
+├── aperture_cnn_sim.ipynb   # CNN training notebook (ImprovedRegressionCNN, PyTorch)
 ├── aperture_cnn_sim.pth     # Trained CNN weights (state dict saved from notebook)
 └── data/
     └── sim/
@@ -195,7 +195,7 @@ tail -5 src/gripper_aperture_estimator/data/sim/labels.csv
 
 Open **`aperture_cnn_sim.ipynb`** in Jupyter and run all cells.
 
-The notebook trains `SimpleRegressionCNN`:
+The notebook trains `ImprovedRegressionCNN`:
 - Input: 128 × 128 RGB image, pixel values normalised to `[0, 1]`
 - Output: `aperture_norm` ∈ `[0, 1]`
 - Architecture: 3 × (Conv → ReLU → MaxPool) → Flatten → FC(128) → FC(1)
@@ -229,6 +229,8 @@ GT is read via **CoppeliaSim ZMQ API** for smooth values during motion (same as 
 Falls back to `/rm0/joint_states` (binary open/closed) if CoppeliaSim is unreachable.
 
 Press **Q** or **Esc** to quit.
+
+
 
 ---
 
